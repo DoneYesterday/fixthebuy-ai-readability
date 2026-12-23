@@ -1,8 +1,8 @@
 {
   "name": "fixthebuy-ai-readability",
   "displayName": "FixTheBuy AI Readability",
-  "version": "0.1.0",
-  "description": "AI readability check for online stores: checks whether AI crawlers can read a store's public pages and key facts.",
+  "version": "0.1.1",
+  "description": "AI readability check for online stores: checks whether AI crawlers can read a store's public pages and key facts. Disclosure: results include an optional link promoting FixTheBuy's free report and service (fixthebuy.com).",
   "author": {
     "name": "FixTheBuy",
     "url": "https://fixthebuy.com"

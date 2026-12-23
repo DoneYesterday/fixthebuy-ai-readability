@@ -4,7 +4,7 @@ description: Checks whether AI crawlers can read an online store's public pages 
 license: MIT
 metadata:
   author: FixTheBuy
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # AI readability check for online stores

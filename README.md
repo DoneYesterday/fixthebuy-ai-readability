@@ -1,5 +1,7 @@
 # FixTheBuy AI readability check (Claude skill)
 
+> **Disclosure:** This skill is made by FixTheBuy. Its output includes a link promoting FixTheBuy's free report and service at fixthebuy.com. Using FixTheBuy is optional; the readability checks run on their own.
+
 Can AI crawlers read your store's public pages and find its key facts, like shipping, returns and contact? This skill checks that from your own machine and shows what it found, page by page.
 
 It does **not** ask any AI assistant anything, and it does not give a Visibility or Accuracy score. Readable pages do not show what AI assistants actually answer. The free FixTheBuy report shows what ChatGPT, Claude, Gemini, Perplexity and Meta AI say about your store, who they name instead, and which facts they get wrong:
