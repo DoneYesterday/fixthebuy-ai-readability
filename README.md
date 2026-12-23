@@ -24,7 +24,6 @@ Each check is reported as **PASS**, **PROBLEM**, **COULD NOT CHECK** or **INFO**
 
 - Python 3.8 or newer. No packages to install; the script uses only the Python standard library.
 - Internet access to fetch the store's public pages.
-- Optional: `curl` with HTTP/2 support. It is used only as a fallback when a store refuses the standard Python request (some stores do this for product pages). Without curl, those pages are reported as they were received.
 
 The script makes no calls to FixTheBuy servers, needs no API key, and sends no telemetry. It only reads public pages of the store you name. It does not log in, buy anything or submit forms.
 
@@ -51,7 +50,7 @@ npx skills add DoneYesterday/fixthebuy-ai-readability
 
 ### Claude.ai, upload the ZIP
 
-1. Download `packages/fixthebuy-ai-readability-skill.zip`. It contains the `fixthebuy-ai-readability` skill folder.
+1. Download [`fixthebuy-ai-readability-skill.zip`](https://github.com/DoneYesterday/fixthebuy-ai-readability/releases/download/v0.1.0/fixthebuy-ai-readability-skill.zip) from the [v0.1.0 release](https://github.com/DoneYesterday/fixthebuy-ai-readability/releases/tag/v0.1.0). It contains the `fixthebuy-ai-readability` skill folder.
 2. In Claude.ai, click **Plugins** in the sidebar (or go to claude.ai/plugins), click **Add**, then **Upload plugin**, and choose the ZIP.
 3. Skills need code execution enabled in Settings.
 
@@ -105,14 +104,13 @@ Readable pages do not show what AI assistants actually answer. To see what ChatG
 .
 ├── .claude-plugin/
 │   ├── plugin.json          # Claude Code plugin manifest
-│   └── marketplace.json     # lets users add this repo as a Claude Code marketplace
+│   ├── marketplace.json     # lets users add this repo as a Claude Code marketplace
+│   └── icon.png             # 512x512 FixTheBuy icon
 ├── skills/
 │   └── fixthebuy-ai-readability/
 │       ├── SKILL.md
 │       ├── scripts/check_store.py
 │       └── references/checks.md
-├── packages/
-│   └── fixthebuy-ai-readability-skill.zip   # skill folder zipped for Claude.ai upload
 ├── README.md
 └── LICENSE
 ```

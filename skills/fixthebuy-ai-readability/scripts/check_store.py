@@ -15,9 +15,6 @@ Usage:
 """
 
 import argparse
-import shutil
-import subprocess
-import tempfile
 import datetime as _dt
 import gzip
 import http.client
@@ -56,63 +53,6 @@ ICON = {PASS: "PASS", PROBLEM: "PROBLEM", UNKNOWN: "COULD NOT CHECK", INFO: "INF
 
 # ---------------------------------------------------------------- fetching
 
-def _detect_curl_http2():
-    exe = shutil.which("curl")
-    if not exe:
-        return None
-    try:
-        out = subprocess.run([exe, "--version"], capture_output=True, text=True, timeout=5).stdout
-    except Exception:
-        return None
-    return exe if "HTTP2" in out else None
-
-
-CURL_HTTP2 = _detect_curl_http2()
-
-
-def _curl_get(url, timeout):
-    """Fetch with curl over HTTP/2. Returns a result dict like Fetcher, or None."""
-    t0 = time.time()
-    try:
-        with tempfile.TemporaryDirectory() as d:
-            body_path = os.path.join(d, "body")
-            hdr_path = os.path.join(d, "headers")
-            cmd = [CURL_HTTP2, "-sS", "-L", "--http2", "--compressed", "--max-redirs", "8",
-                   "--max-time", str(int(max(5, timeout))), "-A", USER_AGENT,
-                   "-H", "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,text/plain;q=0.8,*/*;q=0.5",
-                   "-H", "Accept-Language: en-US,en;q=0.9",
-                   "-D", hdr_path, "-o", body_path,
-                   "-w", "%{http_code}\n%{url_effective}", "--", url]
-            pr = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 10)
-            lines = pr.stdout.strip().splitlines()
-            if not lines:
-                return None
-            status = int(lines[0]) if lines[0].isdigit() else 0
-            final = lines[1] if len(lines) > 1 else url
-            raw = b""
-            if os.path.exists(body_path):
-                with open(body_path, "rb") as fh:
-                    raw = fh.read(MAX_BYTES)
-            headers = {}
-            if os.path.exists(hdr_path):
-                with open(hdr_path, "r", encoding="latin-1") as fh:
-                    for line in fh.read().splitlines():
-                        if ":" in line:
-                            k, v = line.split(":", 1)
-                            headers[k.strip().lower()] = v.strip()
-            # curl --compressed already decompressed the body
-            headers.pop("content-encoding", None)
-            if status == 0:
-                err = (pr.stderr or "").strip()
-                return {"url": url, "final_url": url, "status": None, "headers": {}, "body": "", "partial": False,
-                        "redirects": [], "error": _short_err(err) if err else "curl failed", "seconds": round(time.time() - t0, 2)}
-            return {"url": url, "final_url": final or url, "status": status, "headers": headers,
-                    "body": _decode(raw, headers), "partial": pr.returncode == 18, "redirects": [],
-                    "error": None, "seconds": round(time.time() - t0, 2)}
-    except Exception:
-        return None
-
-
 class Fetcher:
     def __init__(self, timeout=15.0):
         self.timeout = timeout
@@ -121,23 +61,9 @@ class Fetcher:
         self.ctx = ssl.create_default_context()
 
     def get(self, url, allow_redirects=True):
-        res = self._get_stdlib(url)
-        # Some stores refuse Python's HTTP/1.1 requests (for example HTTP 429 on product pages)
-        # but answer the same request over HTTP/2. If curl with HTTP/2 is installed, retry once with it.
-        retry = (res["status"] in (403, 429, 503) or res["partial"] or
-                 (res["status"] is None and res["error"] in ("connection closed by the server", "timed out")))
-        if retry and CURL_HTTP2 and url.startswith("http"):
-            alt = _curl_get(url, self.timeout)
-            self.count += 1
-            if alt and alt["status"] is not None and alt["status"] < 400 and not looks_like_challenge(alt):
-                alt["via"] = "curl-http2"
-                self.log.append({"url": url, "status": alt["status"], "error": None, "seconds": alt["seconds"], "via": "curl-http2"})
-                return alt
-            if alt and alt["status"] is not None and res["status"] is None:
-                return alt
-        return res
+        return self._get_stdlib(url, allow_redirects)
 
-    def _get_stdlib(self, url):
+    def _get_stdlib(self, url, allow_redirects=True):
         """Return dict: url, final_url, status, headers, body (str), error, partial, redirects."""
         res = {"url": url, "final_url": url, "status": None, "headers": {}, "body": "",
                "error": None, "partial": False, "redirects": []}

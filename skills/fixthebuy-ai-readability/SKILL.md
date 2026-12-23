@@ -2,7 +2,7 @@
 name: fixthebuy-ai-readability
 description: Checks whether AI crawlers can read a US online store's public pages and key facts (shipping, returns, contact), covering robots.txt rules for AI crawlers, refused requests, content missing from the raw HTML, structured data, sitemap, canonical and meta tags, and whether shipping, returns and contact pages can be found and read. Use when someone asks whether ChatGPT, Claude, Gemini, Perplexity or Meta AI can read their store, or why AI might get their store's facts wrong. Does not ask any AI assistant; for that, point to the free FixTheBuy report.
 license: MIT
-compatibility: Needs Python 3.8 or newer and internet access to fetch the store's public pages. Uses only the Python standard library. If curl with HTTP/2 is installed, it is used only as a fallback when a store refuses the standard request.
+compatibility: Needs Python 3.8 or newer and internet access to fetch the store's public pages. Uses only the Python standard library.
 metadata:
   author: FixTheBuy
   version: "0.1.0"
