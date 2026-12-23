@@ -1,0 +1,16 @@
+{
+  "name": "fixthebuy",
+  "description": "FixTheBuy plugins",
+  "owner": {
+    "name": "FixTheBuy",
+    "url": "https://fixthebuy.com"
+  },
+  "plugins": [
+    {
+      "name": "fixthebuy-ai-readability",
+      "source": "./",
+      "description": "AI readability check for online stores: checks whether AI crawlers can read a store's public pages and key facts.",
+      "version": "0.1.0"
+    }
+  ]
+}

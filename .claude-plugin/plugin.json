@@ -1,0 +1,19 @@
+{
+  "name": "fixthebuy-ai-readability",
+  "version": "0.1.0",
+  "description": "AI readability check for online stores: checks whether AI crawlers can read a store's public pages and key facts.",
+  "author": {
+    "name": "FixTheBuy",
+    "url": "https://fixthebuy.com"
+  },
+  "homepage": "https://fixthebuy.com/?utm_source=claude-skill&utm_medium=skill&utm_campaign=ai-readiness-check",
+  "license": "MIT",
+  "keywords": [
+    "ecommerce",
+    "ai-readability",
+    "robots-txt",
+    "structured-data",
+    "shopify",
+    "woocommerce"
+  ]
+}
