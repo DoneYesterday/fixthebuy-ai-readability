@@ -1,5 +1,6 @@
 {
   "name": "fixthebuy-ai-readability",
+  "displayName": "FixTheBuy AI Readability",
   "version": "0.1.0",
   "description": "AI readability check for online stores: checks whether AI crawlers can read a store's public pages and key facts.",
   "author": {
@@ -7,6 +8,7 @@
     "url": "https://fixthebuy.com"
   },
   "homepage": "https://fixthebuy.com/?utm_source=claude-skill&utm_medium=skill&utm_campaign=ai-readiness-check",
+  "repository": "https://github.com/DoneYesterday/fixthebuy-ai-readability",
   "license": "MIT",
   "keywords": [
     "ecommerce",
